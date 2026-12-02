@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카톡으로 받은 사진은 왜 뭉개질까? 원본·파일 전송 차이 — 벨로키 체험판</title>
+  <meta name="description" content="카카오톡 사진이 흐려지는 이유는 해상도 축소와 JPEG 손실 압축입니다. 12MP 테스트 사진을 화질별로 줄여 용량·글씨 가독성을 직접 비교하고, 원본·파일 전송·만료 썸네일 차이와 오늘 바꿀 설정 3가지를 확인해 보세요." />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --ink: #1E2430;
+      --muted: #5A6475;
+      --border: #E6DFD1;
+      --accent: #E85D4A;
+      --accent-soft: #FFF0ED;
+      --blue: #2F6FED;
+      --blue-soft: #EEF4FF;
+      --ice: #0284C7;
+      --ice-soft: #E0F2FE;
+      --green: #169C63;
+      --green-soft: #EAF9F2;
+      --amber: #D9822B;
+      --amber-soft: #FFF6E8;
+      --teal: #0F9D9A;
+      --teal-soft: #E9FBF9;
+      --shadow: 0 10px 30px rgba(30, 36, 48, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+    }
+    .badge.veloki { background: var(--amber-soft); border-color: #F5D5A7; color: #9A5512; }
+    .badge.ice { background: var(--ice-soft); border-color: #BAE6FD; color: #0369A1; }
+    .badge.teal { background: var(--teal-soft); border-color: #AEEBE6; color: #0B6E6C; }
+
+    h1 {
+      font-size: clamp(27px, 4.4vw, 40px);
+      line-height: 1.26;
+      margin: 0 0 14px;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ice-soft);
+      color: var(--ice);
+      margin-bottom: 10px;
+    }
+    .step-tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .step-tag.blue { background: var(--blue-soft); color: var(--blue); }
+    .step-tag.amber { background: var(--amber-soft); color: #A65E15; }
+    .step-tag.green { background: var(--green-soft); color: var(--green); }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 27px);
+      line-height: 1.32;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 20px 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .tldr {
+      background: linear-gradient(135deg, #F0F9FF 0%, #FFFDF7 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 18px 0 22px;
+    }
+    .tldr-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0369A1;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .scene-figure {
+      margin: 18px 0 6px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #FAF7F0;
+    }
+    .scene-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .scene-figure figcaption {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: #FCFBF7;
+      border-top: 1px solid var(--border);
+    }
+
+    .veloki-say {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--amber-soft);
+      border: 1.5px solid #F3D5A5;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .veloki-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .veloki-say strong {
+      display: block;
+      font-size: 13px;
+      color: #9A5512;
+      margin-bottom: 3px;
+    }
+    .veloki-say p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+    }
+
+    /* Interactive Toy Box */
+    .toy-box {
+      background: #FAF8F2;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .toy-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toy-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .sim-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sim-panel h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .big-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 6px;
+    }
+    .meter-track {
+      height: 12px;
+      background: #EFECE4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .sim-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .screen-verdict {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      margin-top: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .screen-verdict.ok { background: var(--green-soft); border-color: #9EE0C0; color: #0B5E3B; }
+    .screen-verdict.no { background: var(--accent-soft); border-color: #F6BEB6; color: #9F2A1C; }
+    .screen-verdict.warn { background: var(--amber-soft); border-color: #F3D5A5; color: #8A4B0E; }
+
+    /* Diagnostic Tool */
+    .symptom-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .symptom-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.45;
+    }
+    .symptom-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .symptom-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .diag-result {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      margin-top: 12px;
+    }
+    .diag-result.ok { background: var(--green-soft); border-color: #9EE0C0; }
+    .diag-result.warn { background: var(--amber-soft); border-color: #F3D5A5; }
+    .diag-result.blue { background: var(--blue-soft); border-color: #BFD5FF; }
+    .diag-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+    .diag-result.ok .diag-badge { background: var(--green); }
+    .diag-result.warn .diag-badge { background: var(--amber); }
+    .diag-result.blue .diag-badge { background: var(--blue); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: #FFFFFF;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: top;
+    }
+    th {
+      background: #FAF6EC;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--green); }
+    .check-item.checked {
+      background: var(--green-soft);
+      border-color: #9EE0C0;
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 900;
+      font-size: 13px;
+      color: #FFFFFF;
+      background: #FFFFFF;
+    }
+    .check-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .source-list li { margin-bottom: 6px; }
+    .source-list a { color: var(--blue); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 18px; }
+      .veloki-say { flex-direction: column; }
+    }
+    /* 12호 추가 */
+    .badge.kakao { background: #FFF8DC; border-color: #F2DE9B; color: #7A5D00; }
+    .crop-view {
+      margin: 6px 0 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+    }
+    .crop-view img { display: block; width: 100%; height: auto; image-rendering: auto; }
+    .crop-cap {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: #FCFBF7;
+    }
+    .gen-bars { display: grid; gap: 8px; margin: 12px 0; }
+    .gen-row { display: grid; grid-template-columns: 118px 1fr 64px; align-items: center; gap: 10px; font-size: 13.5px; }
+    .gen-row .meter-track { margin: 0; }
+    .gen-row b { text-align: right; font-variant-numeric: tabular-nums; }
+    .note-box {
+      background: var(--blue-soft);
+      border: 1.5px solid #BFD5FF;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin: 14px 0;
+    }
+    code { background: #F3EFE6; padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+    @media (max-width: 600px) {
+      .gen-row { grid-template-columns: 92px 1fr 52px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header class="card">
+      <div class="badge-row">
+        <span class="badge veloki">🦖 TECHTAEK 생활 원리 #12</span>
+        <span class="badge kakao">💬 카톡 사진 편</span>
+        <span class="badge teal">🖼️ 이미지 압축</span>
+      </div>
+      <h1>카톡으로 받은 사진은 왜 뭉개질까? 원본·파일 전송 차이를 직접 재 봤다</h1>
+      <p class="subtitle">카톡 사진이 흐려지는 건 폰이 고장 나서도, 여러 번 전달해서도 아닙니다. 처음 보낼 때 사진을 작은 상자에 맞춰 줄이는 압축이 범인이고, 원본이나 파일로 보내면 그 과정을 건너뜁니다.</p>
+
+      <div class="tldr">
+        <div class="tldr-label">3초 요약</div>
+        <p><strong>1) 왜 뭉개지나:</strong> 기본 화질로 보내면 사진의 픽셀 수를 줄이고(해상도 축소) JPEG로 한 번 더 눌러 담습니다. 12MP 테스트 사진을 긴 변 720px로 줄였더니 3.6MB가 29KB가 됐고, 작은 글씨는 못 읽게 됐습니다.<br />
+        <strong>2) 의외의 사실:</strong> 같은 설정으로 다섯 번 다시 저장해도 화질 점수는 0.3dB만 떨어졌습니다. 전달 횟수보다 <em>처음 한 번 줄인 것</em>이 훨씬 큽니다.<br />
+        <strong>3) 오늘 바꿀 3가지:</strong> 설정에서 사진 화질을 '원본'으로 바꾸기, 영수증·서류는 <code>+ → 파일</code>로 보내기, 받은 중요한 사진은 그날 눌러서 저장하기.</p>
+      </div>
+
+      <figure class="scene-figure">
+        <img src="./assets/01-blurry.jpg" alt="연말 거실에서 단체 사진을 확대할수록 네모 픽셀처럼 깨져 고개를 갸웃하는 A 벨로키" />
+        <figcaption>송년회 단체 사진, 확대할수록 누가 누군지 더 모르겠는 그 순간.</figcaption>
+      </figure>
+    </header>
+
+    <!-- STEP 1 -->
+    <section class="card">
+      <span class="step-tag">STEP 1 · 화질별 압축 실험실</span>
+      <h2>사진 한 장이 작은 상자에 들어가는 두 단계</h2>
+      <p>메신저가 사진을 가볍게 만드는 방법은 크게 두 가지입니다. 첫째는 <strong>해상도 축소</strong>입니다. 가로 4032 × 세로 3024처럼 1,200만 개의 점(12MP)으로 된 사진을 긴 변 몇백~몇천 픽셀로 줄여 점 개수 자체를 덜어냅니다. 둘째는 <strong>JPEG 손실 압축</strong>입니다. 사진을 8×8 픽셀 조각으로 나눈 뒤, 사람 눈이 덜 민감한 잔무늬(고주파 성분)부터 버려서 용량을 줄입니다.</p>
+      <p>문제는 '덜 민감한 잔무늬'에 하필 작은 글씨, 머리카락, 나뭇잎, 단체 사진 뒷줄 얼굴이 들어 있다는 점입니다. 그래서 풍경은 그럭저럭 멀쩡해 보이는데 영수증 숫자와 뒷줄 친구 얼굴이 먼저 무너집니다. 아래 버튼으로 같은 사진의 같은 부분을 비교해 보세요.</p>
+
+      <div class="toy-box">
+        <div class="toy-head">
+          <p class="toy-title">🔬 같은 사진, 줄이는 정도만 바꿔 보기</p>
+        </div>
+        <div class="btn-group" id="qBtns">
+          <button class="pill-btn active" data-q="original">📷 원본 4032px</button>
+          <button class="pill-btn" data-q="l2048">긴 변 2048px</button>
+          <button class="pill-btn" data-q="l1280">긴 변 1280px</button>
+          <button class="pill-btn" data-q="l720">긴 변 720px</button>
+        </div>
+
+        <div class="crop-view">
+          <img id="cropImg" src="./assets/exp-01-original.jpg" alt="원본 해상도에서 영수증 번호와 격자무늬가 선명하게 보이는 확대 영역" />
+          <div class="crop-cap" id="cropCap">확대 영역: 영수증 작은 글씨(26px)와 촘촘한 격자. 모든 단계를 원래 크기로 다시 키워 같은 배율로 보여 줍니다.</div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-panel">
+            <h4>사진 크기 (점 개수)</h4>
+            <div class="big-num" id="qPx">4032 × 3024</div>
+            <div class="sim-sub" id="qMp">약 1,219만 화소 · 원본의 100%</div>
+          </div>
+          <div class="sim-panel">
+            <h4>파일 용량</h4>
+            <div class="big-num" id="qKb">3,618 KB</div>
+            <div class="meter-track"><div class="meter-fill" id="qBar" style="width:100%; background:#2F6FED;"></div></div>
+            <div class="sim-sub" id="qKbSub">기준 용량</div>
+          </div>
+          <div class="sim-panel">
+            <h4>원본과 닮은 정도 (PSNR)</h4>
+            <div class="big-num" id="qPsnr">기준</div>
+            <div class="sim-sub">dB가 높을수록 원본과 같습니다. 보통 30dB 아래로 내려가면 차이가 눈에 띄기 시작합니다.</div>
+          </div>
+        </div>
+
+        <div class="screen-verdict ok" id="qVerdict">
+          <span>✅ 영수증 번호·승인 번호까지 또렷하게 읽힘</span>
+          <span>인화·확대 OK</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>실험 방법과 한계</strong><br />
+        제가 AI 에이전트(Claude)에게 시켜 Python(Pillow)으로 만든 12MP 테스트 이미지(공지문·작은 글씨·격자·노이즈)로 측정했습니다. 단계별 크기와 JPEG 품질(원본 95, 2048px 85, 1280px 75, 720px 60)은 <strong>압축 원리를 보여 주려고 고른 값이지 카카오의 실제 내부 설정이 아닙니다.</strong> 카카오 고객센터는 일반 화질이 정확히 몇 픽셀인지 공개하지 않습니다. 실제 내 카톡에서 얼마나 줄어드는지는 STEP 4의 '직접 재 보기'로 확인할 수 있습니다.
+      </div>
+
+      <figure class="scene-figure">
+        <img src="./assets/02-squeeze.jpg" alt="택배 창구에서 큰 풍경 액자를 작은 상자에 꾹꾹 눌러 넣는 A 벨로키" />
+        <figcaption>큰 액자를 작은 상자에 넣으려면 모서리부터 접힌다. 사진에서 접히는 모서리가 작은 글씨와 뒷줄 얼굴이다.</figcaption>
+      </figure>
+
+      <div class="veloki-say">
+        <img class="veloki-avatar" src="./assets/261028-veloki-a-reference-crop.png" alt="A 벨로키" />
+        <div>
+          <strong>벨로키의 한마디</strong>
+          <p>JRPG에서 인벤토리 칸이 모자라면 제일 무거운 장비부터 버리잖아요. JPEG도 똑같아요. 용량을 제일 많이 먹는 잔무늬부터 버리는데, 하필 그게 영수증 숫자였을 뿐이에요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card">
+      <span class="step-tag accent">STEP 2 · 의외의 범인</span>
+      <h2>다섯 번 전달해서 뭉개진 게 아니라, 처음 한 번에 이미 끝났다</h2>
+      <p>"단톡방을 몇 번 거쳐 와서 화질이 나빠졌다"는 말을 자주 듣습니다. 그래서 같은 설정으로 다섯 번 연속 다시 저장해 봤습니다. 이미 1280px로 줄인 사진을 JPEG 품질 70으로 다시 저장하고, 그 결과를 또 저장하는 식입니다.</p>
+
+      <div class="toy-box">
+        <p class="toy-title" style="margin-bottom:6px;">📉 같은 설정으로 다시 저장할 때 화질 점수 (PSNR, dB)</p>
+        <div class="gen-bars" id="genBars"></div>
+        <div class="sim-sub">막대는 34~37dB 구간을 확대해 그렸습니다. 1회차 대비 5회차 하락은 0.3dB입니다. 반면 긴 변 1280px에서 720px로 한 단계 더 줄이면 원본 대비 점수가 23.9dB에서 21.5dB로 2.4dB 떨어집니다.</div>
+      </div>
+
+      <p>숫자가 말해 주는 건 단순합니다. <strong>같은 크기·같은 품질로 다시 저장하는 손실은 아주 작고, 크기를 한 번 더 줄이는 손실은 큽니다.</strong> 원래 사진이 이미 작아진 상태로 도착했다면, 몇 번을 더 돌아다녀도 처음 잃은 디테일은 돌아오지 않습니다. 다만 전달할 때마다 더 작은 화질로 다시 보내면 그때마다 한 단계씩 줄어드는 건 맞습니다.</p>
+      <p>또 하나의 범인은 <strong>만료</strong>입니다. 카카오 고객센터는 채팅방에서 한 번도 눌러 보지 않은 사진은 유효기간이 지나면 기기에 원본 캐시가 없어 만료된다고 안내합니다. 톡클라우드 가입 전에 다운로드하지 않은 사진은 원본이 만료된 뒤 썸네일만 남는다고도 적혀 있습니다. 오래된 채팅방 사진이 유난히 흐린 건 손톱만 한 미리보기 그림만 남았기 때문입니다.</p>
+
+      <figure class="scene-figure">
+        <img src="./assets/03-expired.jpg" alt="밤에 이불 속에서 오래된 채팅방 사진을 눌렀더니 회색 깨진 그림 아이콘과 작은 썸네일만 남아 멍한 A 벨로키" />
+        <figcaption>몇 주 전 사진을 이제 와서 누르면, 남은 건 손톱만 한 썸네일뿐일 수 있다.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>보내는 방법</th>
+              <th>받는 사람이 받는 것</th>
+              <th>이럴 때 쓰기</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>사진 기본 화질</strong></td>
+              <td>줄이고 압축한 사진. 채팅방에서 바로 미리보기</td>
+              <td>일상 사진, 데이터 아낄 때</td>
+            </tr>
+            <tr>
+              <td><strong>사진 '원본' 화질</strong></td>
+              <td>원래 해상도에 가까운 사진. 용량 큼</td>
+              <td>단체 사진, 인화·확대할 사진</td>
+            </tr>
+            <tr>
+              <td><strong><code>+ → 파일</code>로 전송</strong></td>
+              <td>변환 없이 원본 파일 그대로. 대신 사진 미리보기 대신 파일로 표시</td>
+              <td>영수증·서류·작업용 원본, 동영상</td>
+            </tr>
+            <tr>
+              <td><strong>톡클라우드 백업</strong></td>
+              <td>전송할 때 설정한 화질과 같은 화질로 보관</td>
+              <td>만료 방지용. 이미 줄어든 사진을 되살리지는 못함</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px; color:var(--muted);">한 번에 보낼 수 있는 양은 카카오 고객센터 기준 사진·동영상·파일 모두 1회 최대 300MB입니다(26.7.0 이상에서 톡클라우드 구독 시 최대 1GB). '파일로 보내면 변환 없이 원본 그대로'라는 안내 문장은 카카오 도움말에서 동영상 기준으로 쓰여 있고, 사진도 같은 <code>+ → 파일</code> 메뉴로 보낼 수 있습니다.</p>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card">
+      <span class="step-tag blue">STEP 3 · 상황별 3초 진단기</span>
+      <h2>지금 내 상황에는 어떤 방법이 맞을까?</h2>
+      <p>모든 사진을 원본으로 보낼 필요는 없습니다. 상황을 눌러 보세요.</p>
+
+      <div class="toy-box">
+        <div class="symptom-list" id="symptomList">
+          <button class="symptom-btn selected" data-diag="group">👨‍👩‍👧‍👦 송년회 단체 사진을 나눠야 함 (인화할 수도)</button>
+          <button class="symptom-btn" data-diag="receipt">🧾 영수증·계약서·서류 사진을 보내야 함</button>
+          <button class="symptom-btn" data-diag="old">🕰️ 예전 채팅방 사진을 열었더니 흐리거나 안 열림</button>
+          <button class="symptom-btn" data-diag="forward">🔁 전달받은 사진이 처음부터 흐림</button>
+          <button class="symptom-btn" data-diag="data">📶 밖이라 데이터가 걱정됨</button>
+          <button class="symptom-btn" data-diag="privacy">📍 원본으로 보내도 괜찮은지 찜찜함</button>
+        </div>
+
+        <div class="diag-result ok" id="diagBox">
+          <span class="diag-badge" id="diagBadge">원본 화질</span>
+          <h3 id="diagTitle" style="margin-top:4px;">사진 화질을 '원본'으로 바꾸고 보내세요</h3>
+          <p id="diagDesc">단체 사진은 뒷줄 얼굴처럼 작은 디테일이 먼저 무너집니다. 카카오톡 › 더보기 › 설정 › 채팅 › 사진 화질에서 원본을 고르고 보내면 받는 사람이 확대해도 얼굴이 버팁니다. 여러 장이면 와이파이에서 보내는 게 마음 편합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card">
+      <span class="step-tag green">STEP 4 · 오늘 바로 해볼 3가지</span>
+      <h2>연말 사진 시즌 전에 바꿔 둘 세팅</h2>
+      <p>설정 하나, 습관 둘이면 됩니다. 눌러서 체크해 보세요.</p>
+
+      <div class="checklist" id="checklist">
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>1. 사진 화질을 '원본'으로 바꾸기</strong><br />
+            <span style="font-size:14px; color:var(--muted);"><code>카카오톡 › 더보기 › 설정 › 채팅 › 사진 화질</code>에서 원본을 고릅니다. 앱 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 톡클라우드도 이 설정 화질 그대로 백업하니, 백업을 쓴다면 더 중요합니다.</span>
+          </div>
+        </div>
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>2. 숫자가 중요한 사진은 '파일'로 보내기</strong><br />
+            <span style="font-size:14px; color:var(--muted);">채팅방 입력창 왼쪽 <code>+</code> › <code>파일</code> › <code>앨범에서 선택</code>으로 보내면 변환 없이 원본 파일이 갑니다. 영수증 번호, 계약서 조항, 작업용 원본처럼 한 글자도 뭉개지면 안 되는 사진에 씁니다.</span>
+          </div>
+        </div>
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>3. 받은 중요한 사진은 그날 눌러서 저장하기</strong><br />
+            <span style="font-size:14px; color:var(--muted);">한 번도 안 눌러 본 사진은 유효기간이 지나면 만료됩니다. 단체 사진·아이 사진처럼 다시 못 구하는 사진은 받은 날 열어서 앨범에 저장해 두세요.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>직접 재 보기 (5분)</h3>
+      <p>같은 사진을 '나와의 채팅방'에 기본 화질, 원본 화질, 파일로 한 번씩 보냅니다. 세 장을 각각 저장한 뒤 갤러리(아이폰은 사진 위로 쓸어올리기, 갤럭시는 사진 › 세부정보)에서 해상도와 용량을 비교하면 내 카톡이 얼마나 줄이는지 숫자로 볼 수 있습니다.</p>
+
+      <figure class="scene-figure">
+        <img src="./assets/04-file-send.jpg" alt="선명한 사진을 파일 폴더에 넣어 던져 보내고 상대 폰 화면에 선명한 풍경 사진이 도착한 것을 보는 A 벨로키" />
+        <figcaption>중요한 사진은 상자에 우겨 넣지 말고 폴더째 보내기. 그게 '파일로 보내기'다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SOURCES -->
+    <footer class="card">
+      <span class="step-tag amber">출처 및 함께 보기</span>
+      <h2>근거 자료</h2>
+      <ul class="source-list">
+        <li><a href="https://cs.kakao.com/helps_html/1073209424" target="_blank" rel="noopener">카카오 고객센터 — 첨부/ 전송할 수 있는 멀티미디어는 무엇인가요?</a> (사진·동영상·파일 1회 최대 300MB, 톡클라우드 구독 시 1GB)</li>
+        <li><a href="https://cs.kakao.com/helps_html/1073209416" target="_blank" rel="noopener">카카오 고객센터 — 카카오톡에서 동영상을 원본으로 보내고 싶어요.</a> (파일로 전송하면 변환 없이 원본 그대로)</li>
+        <li><a href="https://cs.kakao.com/helps_html/1073206342" target="_blank" rel="noopener">카카오 고객센터 — 톡클라우드에 백업된 이미지 파일의 화질이 안 좋게 보여요.</a> (설정 경로, 원본 만료 후 썸네일만 남는 경우)</li>
+        <li><a href="https://cs.kakao.com/helps_html/1073196204" target="_blank" rel="noopener">카카오 고객센터 — 톡클라우드에서 나의 미디어 파일을 삭제하면 채팅방에서도 함께 삭제되나요?</a> (상세보기 안 한 파일은 유효기간 지나면 만료)</li>
+        <li><a href="https://cs.kakao.com/helps_html/1073209414" target="_blank" rel="noopener">카카오 고객센터 — PC에 있는 사진을 전송할 수 있나요?</a> (PC 버전 이미지 파일 개당 300MB·최대 100개)</li>
+        <li><a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf" target="_blank" rel="noopener">ITU-T T.81 (JPEG 표준)</a> (8×8 블록 DCT와 양자화로 정보를 덜어내는 손실 압축 구조)</li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">확인일 2026-12-03. 카카오톡 메뉴 이름과 한도는 앱 업데이트로 바뀔 수 있습니다. 압축 실험 수치는 테스트 이미지 기준이며 카카오 내부 설정값이 아닙니다.</p>
+      <p style="margin-top:10px; font-size:14px; color:var(--muted);">
+        함께 보면 좋은 테크텍 생활 원리:
+        <a href="https://techtaek.com/100mbps-download-12mb-mbps-vs-mb-difference/" target="_blank" rel="noopener" style="color:var(--blue);">#3 100Mbps인데 왜 12MB만 받아질까</a> ·
+        <a href="https://techtaek77.github.io/glove-touch-guide/" target="_blank" rel="noopener" style="color:var(--blue);">#11 겨울 장갑 터치 체험판</a>
+      </p>
+    </footer>
+
+    <div class="footer-note">TECHTAEK 생활 원리 #12 · A 벨로키 체험판 · 2026-12-03<br>벨로키 삽화는 AI로 생성했습니다 · 글·삽화 CC BY-NC-ND 4.0 · 카카오톡 상표와 외부 자료의 권리는 각 권리자에게 있습니다</div>
+  </div>
+
+  <script>
+    // 1. Quality lab (측정값: compression_experiment.py, 2026-12-03)
+    const IMG = "./assets/";
+    const qData = {
+      original: { img: "exp-01-original.jpg", px: "4032 × 3024", mp: "약 1,219만 화소 · 원본의 100%", kb: 3618, psnr: "기준",
+        cls: "ok", verdict: "✅ 영수증 번호·승인 번호까지 또렷하게 읽힘", tag: "인화·확대 OK",
+        alt: "원본 해상도에서 영수증 번호와 격자무늬가 선명하게 보이는 확대 영역" },
+      l2048: { img: "exp-02-long2048_q85.jpg", px: "2048 × 1536", mp: "약 315만 화소 · 원본의 26%", kb: 462, psnr: "28.0 dB",
+        cls: "ok", verdict: "✅ 폰 화면에서는 원본과 거의 구별 안 됨", tag: "일상 공유 OK",
+        alt: "긴 변 2048px로 줄인 사진의 확대 영역. 글씨가 살짝 부드러워졌지만 읽힘" },
+      l1280: { img: "exp-03-long1280_q75.jpg", px: "1280 × 960", mp: "약 123만 화소 · 원본의 10%", kb: 122, psnr: "23.9 dB",
+        cls: "warn", verdict: "⚠️ 글씨는 읽히지만 번지고, 격자무늬에 얼룩이 생김", tag: "확대하면 티 남",
+        alt: "긴 변 1280px로 줄인 사진의 확대 영역. 글씨가 번지고 격자가 얼룩짐" },
+      l720: { img: "exp-04-long720_q60.jpg", px: "720 × 540", mp: "약 39만 화소 · 원본의 3%", kb: 29, psnr: "21.5 dB",
+        cls: "no", verdict: "❌ 영수증 번호를 못 읽음 — 격자는 뿌연 무늬로 뭉개짐", tag: "용량 1/125",
+        alt: "긴 변 720px로 줄인 사진의 확대 영역. 영수증 숫자가 뭉개져 읽을 수 없음" }
+    };
+    const fmt = n => n.toLocaleString("ko-KR");
+    document.querySelectorAll("#qBtns .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#qBtns .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const d = qData[btn.dataset.q];
+        const img = document.getElementById("cropImg");
+        img.src = IMG + d.img; img.alt = d.alt;
+        document.getElementById("qPx").textContent = d.px;
+        document.getElementById("qMp").textContent = d.mp;
+        document.getElementById("qKb").textContent = fmt(d.kb) + " KB";
+        const pct = Math.max(1.5, d.kb / 3618 * 100);
+        const bar = document.getElementById("qBar");
+        bar.style.width = pct + "%";
+        bar.style.background = d.cls === "ok" ? "#2F6FED" : d.cls === "warn" ? "#D9822B" : "#E85D4A";
+        document.getElementById("qKbSub").textContent = d.kb === 3618 ? "기준 용량" : "원본의 " + (d.kb / 3618 * 100).toFixed(1) + "% (1/" + Math.round(3618 / d.kb) + ")";
+        document.getElementById("qPsnr").textContent = d.psnr;
+        const v = document.getElementById("qVerdict");
+        v.className = "screen-verdict " + d.cls;
+        v.innerHTML = `<span>${d.verdict}</span><span>${d.tag}</span>`;
+      });
+    });
+
+    // 2. Re-save bars (같은 1280px · 품질 70 재저장, 측정값)
+    const gen = [36.25, 36.06, 36.00, 35.97, 35.95];
+    const lo = 34, hi = 37;
+    document.getElementById("genBars").innerHTML = gen.map((v, i) =>
+      `<div class="gen-row"><span>${i + 1}회 저장</span><div class="meter-track"><div class="meter-fill" style="width:${((v - lo) / (hi - lo) * 100).toFixed(1)}%; background:#0F9D9A;"></div></div><b>${v.toFixed(2)}</b></div>`
+    ).join("");
+
+    // 3. Diagnostic
+    const diagData = {
+      group: { cls: "ok", badge: "원본 화질",
+        title: "사진 화질을 '원본'으로 바꾸고 보내세요",
+        desc: "단체 사진은 뒷줄 얼굴처럼 작은 디테일이 먼저 무너집니다. 카카오톡 › 더보기 › 설정 › 채팅 › 사진 화질에서 원본을 고르고 보내면 받는 사람이 확대해도 얼굴이 버팁니다. 여러 장이면 와이파이에서 보내는 게 마음 편합니다." },
+      receipt: { cls: "blue", badge: "파일로 전송",
+        title: "숫자 한 글자가 중요하면 '+ → 파일'로 보내세요",
+        desc: "작은 글씨는 압축에서 가장 먼저 버려지는 잔무늬입니다. 입력창 왼쪽 + › 파일 › 앨범에서 선택으로 보내면 변환 없이 원본 파일이 갑니다. 받는 쪽에서는 사진 미리보기 대신 파일로 보이니 '파일로 보냈어요' 한마디를 붙여 주면 좋습니다." },
+      old: { cls: "warn", badge: "만료·썸네일",
+        title: "원본이 만료되고 썸네일만 남았을 가능성이 큽니다",
+        desc: "카카오 고객센터 안내에 따르면 한 번도 눌러 보지 않은 사진은 유효기간이 지나면 만료되고, 원본이 만료된 사진은 썸네일만 남습니다. 이 경우 내 폰에서는 되살릴 방법이 없으니 보낸 사람에게 원본을 다시 부탁하는 게 가장 빠릅니다. 앞으로는 받은 날 눌러서 저장해 두세요." },
+      forward: { cls: "warn", badge: "처음부터 작음",
+        title: "보낸 사람 쪽에서 이미 줄어든 사진일 수 있습니다",
+        desc: "같은 크기로 다시 저장하는 손실은 작지만, 처음 보낸 사람이 기본 화질로 보냈다면 디테일은 그때 이미 사라졌습니다. 전달을 거친 사진 대신 처음 찍은 사람에게 원본이나 파일로 다시 보내 달라고 하세요." },
+      data: { cls: "ok", badge: "기본 화질 OK",
+        title: "밖에서는 기본 화질로 보내고, 중요한 건 나중에 원본으로",
+        desc: "원본은 용량이 커서 데이터를 많이 씁니다. 이동 중에는 기본 화질로 먼저 공유하고, 인화하거나 오래 보관할 사진만 집에 와서 원본·파일로 한 번 더 보내면 데이터와 화질을 둘 다 챙길 수 있습니다." },
+      privacy: { cls: "blue", badge: "파일 속 정보",
+        title: "원본 그대로 보낸다는 건 파일 속 정보도 그대로일 수 있다는 뜻",
+        desc: "사진 파일에는 촬영 날짜·기기 정보와, 위치 서비스를 켜고 찍었다면 촬영 위치가 함께 들어 있을 수 있습니다. 집 주소가 드러나면 곤란한 사진은 갤러리에서 위치 정보를 지운 뒤 보내거나, 카메라 앱의 위치 태그를 꺼 두세요. 카카오가 원본 전송 때 어떤 정보를 남기는지는 공식 문서에서 확인하지 못했습니다." }
+    };
+    const diagBox = document.getElementById("diagBox");
+    document.querySelectorAll(".symptom-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".symptom-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        const d = diagData[btn.dataset.diag];
+        diagBox.className = "diag-result " + d.cls;
+        document.getElementById("diagBadge").textContent = d.badge;
+        document.getElementById("diagTitle").textContent = d.title;
+        document.getElementById("diagDesc").textContent = d.desc;
+      });
+    });
+
+    // 4. Checklist
+    document.querySelectorAll(".check-item").forEach(item => {
+      const toggle = () => {
+        const checked = item.classList.toggle("checked");
+        item.setAttribute("aria-checked", String(checked));
+      };
+      item.addEventListener("click", toggle);
+      item.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+    });
+  </script>
+</body>
+</html>
